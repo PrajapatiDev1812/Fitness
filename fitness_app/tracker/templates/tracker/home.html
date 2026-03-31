@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Fitness App Home</title>
+</head>
+
+<body>
+    <h1>Welcome to Fitness App</h1>
+
+    {% if user.is_authenticated %}
+    <p>Hello, {{ user.username }}</p>
+    <p><a href="{% url 'profile' %}">Update Profile</a></p>
+    <p><a href="{% url 'logout' %}">Logout</a></p>
+    {% else %}
+    <p><a href="{% url 'register' %}">Register</a></p>
+    <p><a href="{% url 'login' %}">Login</a></p>
+    {% endif %}
+</body>
+
+</html>

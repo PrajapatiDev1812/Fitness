@@ -1,0 +1,248 @@
+/* Dashboard.css — Midnight Gym Dashboard */
+
+/* Animated Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #0D0D0D 0%, #0A1F0A 30%, #0D1B2A 60%, #1A0A2E 100%);
+    background-size: 300% 300%;
+    animation: heroPulse 8s ease infinite;
+    padding: 140px 20px 100px;
+    text-align: center;
+    color: var(--text-white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle radial glow behind hero text */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0, 245, 160, 0.08) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.hero-section h1 {
+    font-size: 3.2rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    letter-spacing: -0.5px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-section p {
+    font-size: 1.15rem;
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.65);
+    position: relative;
+    z-index: 1;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* Stats Cards Section */
+.dashboard-content {
+    background: var(--bg-main);
+    padding: 0 5%;
+    margin-top: -50px;
+    padding-bottom: 4rem;
+}
+
+.stats-card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    position: relative;
+    z-index: 10;
+}
+
+.stat-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-card);
+    padding: 2.2rem 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+/* Colored top accent bar */
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-cta);
+}
+
+.stat-card:nth-child(2)::before {
+    background: var(--accent-orange);
+}
+
+.stat-card:nth-child(3)::before {
+    background: var(--accent-teal);
+}
+
+.stat-card:nth-child(4)::before {
+    background: var(--accent-coral);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 245, 160, 0.2);
+    box-shadow: var(--shadow-hover);
+}
+
+.stat-card h2 {
+    font-size: 2.2rem;
+    background: var(--gradient-cta);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0 0 0.5rem 0;
+}
+
+.stat-card:nth-child(2) h2 {
+    background: var(--gradient-warm);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.stat-card:nth-child(3) h2 {
+    background: linear-gradient(135deg, #00D9F5, #00F5A0);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.stat-card:nth-child(4) h2 {
+    background: linear-gradient(135deg, #FF3366, #FF6B35);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.stat-card p {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--text-muted);
+    margin: 0;
+    font-size: 1rem;
+}
+
+/* Sub content cards */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.dashboard-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-card);
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+
+.dashboard-card:hover {
+    border-color: rgba(0, 245, 160, 0.15);
+}
+
+.dashboard-card h3 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+    color: var(--text-heading);
+}
+
+.ai-advice {
+    background: rgba(0, 245, 160, 0.05);
+    padding: 1.2rem;
+    border-radius: var(--border-radius-sm);
+    border-left: 4px solid var(--accent-green);
+    margin-top: 1rem;
+    color: var(--text-main);
+    font-style: italic;
+}
+
+.macro-badges {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.badge {
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.badge.protein {
+    background: rgba(0, 245, 160, 0.1);
+    color: var(--accent-green);
+    border: 1px solid rgba(0, 245, 160, 0.2);
+}
+
+.badge.carbs {
+    background: rgba(0, 217, 245, 0.1);
+    color: var(--accent-teal);
+    border: 1px solid rgba(0, 217, 245, 0.2);
+}
+
+.badge.fats {
+    background: rgba(255, 107, 53, 0.1);
+    color: var(--accent-orange);
+    border: 1px solid rgba(255, 107, 53, 0.2);
+}
+
+/* Loading */
+.loading {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-green);
+    font-size: 1.2rem;
+    font-family: var(--font-heading);
+    background: var(--bg-main);
+}
+
+@media (max-width: 1000px) {
+    .stats-card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 600px) {
+    .stats-card-grid {
+        grid-template-columns: 1fr;
+    }
+}

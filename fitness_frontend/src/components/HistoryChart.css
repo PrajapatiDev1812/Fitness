@@ -1,0 +1,69 @@
+/* HistoryChart.css — Midnight Gym Chart */
+.history-chart-container {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--border-radius-md);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+    margin-top: 2rem;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.chart-header h3 {
+    margin: 0;
+    color: var(--text-heading);
+}
+
+.period-selector {
+    display: flex;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-glass);
+    border-radius: 10px;
+    padding: 4px;
+}
+
+.period-selector button {
+    background: transparent;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: all 0.25s ease;
+}
+
+.period-selector button:hover {
+    color: var(--text-heading);
+}
+
+.period-selector button.active {
+    background: rgba(0, 245, 160, 0.12);
+    color: var(--accent-green);
+    box-shadow: 0 0 10px rgba(0, 245, 160, 0.1);
+}
+
+.chart-wrapper {
+    width: 100%;
+    height: 300px;
+}
+
+.chart-loading {
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}

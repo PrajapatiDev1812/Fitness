@@ -1,0 +1,116 @@
+/* Workouts.css — Midnight Gym Workouts Page */
+.workouts-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2.5rem;
+    padding: 0 5% 4rem;
+}
+
+.workouts-catalog,
+.workouts-sidebar {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass);
+    padding: 2.5rem;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-card);
+}
+
+.new-workout-form {
+    margin-bottom: 2.5rem;
+    background: rgba(255, 107, 53, 0.03);
+    border: 1px dashed rgba(255, 107, 53, 0.2);
+    border-radius: var(--border-radius-md);
+    padding: 2rem;
+}
+
+.workouts-catalog h2,
+.workouts-sidebar h2 {
+    color: var(--text-heading);
+    border-bottom: 1px solid var(--border-glass);
+    padding-bottom: 1.2rem;
+    margin-bottom: 2rem;
+    font-size: 1.6rem;
+}
+
+.exercise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.8rem;
+}
+
+.exercise-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    padding: 1.8rem;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.exercise-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 107, 53, 0.3);
+    box-shadow: var(--shadow-glow-orange);
+}
+
+.exercise-card h4 {
+    color: var(--text-heading);
+    font-size: 1.15rem;
+    margin-bottom: 0.8rem;
+}
+
+.exercise-card p {
+    color: var(--accent-orange);
+    font-weight: 600;
+}
+
+.exercise-muscle .badge {
+    background: rgba(255, 107, 53, 0.1);
+    color: var(--accent-orange);
+    padding: 0.6rem 1rem;
+    border-radius: var(--border-radius-sm);
+    font-weight: 600;
+    border: 1px solid rgba(255, 107, 53, 0.2);
+}
+
+.workout-info strong {
+    display: block;
+    color: var(--text-heading);
+    font-size: 1.1rem;
+}
+
+.exercise-instructions {
+    margin: 15px 0;
+    padding: 12px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    border-left: 3px solid rgba(255, 107, 53, 0.4);
+}
+
+.btn-video {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: rgba(255, 30, 30, 0.1);
+    color: #ff4d4d;
+    border: 1px solid rgba(255, 30, 30, 0.3);
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.btn-video:hover {
+    background: rgba(255, 30, 30, 0.3);
+    border-color: #ff4d4d;
+    color: #fff;
+}
