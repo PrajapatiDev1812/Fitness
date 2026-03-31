@@ -44,8 +44,8 @@ function Dashboard() {
                 <h1>Your Complete Fitness Experience</h1>
                 <p>Manage your daily nutrition, track workout goals, and thrive with our all-in-one platform</p>
                 <div className="hero-buttons">
-                    <button className="btn-yellow" onClick={() => navigate('/foods')}>➜ Get Started</button>
-                    <button className="btn-outline-white">▶ Learn More</button>
+                    <button className="btn-yellow" onClick={() => navigate('/nutrition')}>➜ Get Started</button>
+                    <button className="btn-outline-white" onClick={() => navigate('/how-fitai-works')}>▶ Learn More</button>
                 </div>
             </div>
 

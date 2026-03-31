@@ -8,9 +8,9 @@ function Workouts() {
     const [todaysWorkouts, setTodaysWorkouts] = useState([]);
     const [loading, setLoading] = useState(true);
 
-    // Form states
-    const [selectedExerciseId, setSelectedExerciseId] = useState('');
-    const [duration, setDuration] = useState('');
+    // Workout Builder State
+    const [stagedExercises, setStagedExercises] = useState([]); // List of { id, name, duration, calories_burned_per_minute }
+    const [workoutName, setWorkoutName] = useState('');
 
     const [searchQuery, setSearchQuery] = useState('');
     const [generating, setGenerating] = useState(false);
@@ -25,9 +25,6 @@ function Workouts() {
             ]);
             setExercises(exRes.data.results || exRes.data);
             setTodaysWorkouts(workoutsRes.data.results || workoutsRes.data);
-            if (exRes.data.results && exRes.data.results.length > 0) {
-                setSelectedExerciseId(exRes.data.results[0].id);
-            }
         } catch (err) {
             console.error(err);
         } finally {
@@ -38,21 +35,6 @@ function Workouts() {
     useEffect(() => {
         fetchData();
     }, []);
-
-    const handleLogWorkout = async (e) => {
-        e.preventDefault();
-        try {
-            await api.post('workouts/log/', {
-                exercise: selectedExerciseId,
-                duration_in_minutes: duration
-            });
-            setDuration('');
-            fetchData(); // Refresh list
-        } catch (err) {
-            console.error(err);
-            alert('Failed to log workout.');
-        }
-    };
 
     const handleGenerateExercise = async (e) => {
         e.preventDefault();
@@ -72,95 +54,136 @@ function Workouts() {
         }
     };
 
+    const addToWorkout = (exercise) => {
+        const mins = prompt(`Enter duration in minutes for ${exercise.name}:`, "15");
+        if (mins && !isNaN(mins)) {
+            const newItem = {
+                ...exercise,
+                instanceId: Date.now(),
+                selectedMins: parseInt(mins),
+                calcBurn: (exercise.calories_burned_per_minute * parseInt(mins)).toFixed(1)
+            };
+            setStagedExercises([...stagedExercises, newItem]);
+        }
+    };
+
+    const removeFromStaged = (instanceId) => {
+        setStagedExercises(stagedExercises.filter(e => e.instanceId !== instanceId));
+    };
+
+    const handleSaveWorkout = async () => {
+        if (stagedExercises.length === 0) return;
+        
+        try {
+            // Log each staged exercise to the today's workout log
+            for (const item of stagedExercises) {
+                await api.post('workouts/log/', {
+                    exercise: item.id,
+                    duration_in_minutes: item.selectedMins
+                });
+            }
+            alert(`Workout "${workoutName || 'Untitled Routine'}" saved and logged!`);
+            setStagedExercises([]);
+            setWorkoutName('');
+            fetchData(); // Refresh history
+        } catch (err) {
+            console.error(err);
+            alert("Failed to save workout.");
+        }
+    };
+
+    const totalBurn = stagedExercises.reduce((acc, curr) => acc + parseFloat(curr.calcBurn), 0);
+
     return (
         <Layout>
-            <div className="page-header flex-header">
-                <div>
-                    <h1>Exercise & Workouts</h1>
-                    <p>Search the catalog and log your workouts for today.</p>
-                </div>
-                <button className="btn-primary" onClick={() => setShowSearchExercise(!showSearchExercise)}>
-                    {showSearchExercise ? 'Cancel' : '+ Generate Global Exercise (AI)'}
-                </button>
-            </div>
-
-            {showSearchExercise && (
-                <div className="workouts-catalog new-workout-form">
-                    <h2>Generate Precision Routine using AI</h2>
-                    <p style={{marginBottom: "10px", fontSize: "0.9rem", color: "var(--text-muted)"}}>Enter any global military drill, yoga pose, or complex routine. The AI will instantly calculate its metrics.</p>
-                    <form onSubmit={handleGenerateExercise} className="search-form" style={{ display: 'flex', gap: '10px', marginBottom: '1rem' }}>
-                        <input type="text" placeholder="e.g. Navy SEAL burpees, Ashtanga Vinyasa Flow..." required
-                            value={searchQuery} onChange={e => setSearchQuery(e.target.value)} 
-                            style={{ flex: 1, padding: '0.8rem', borderRadius: '6px', border: '1px solid #ddd' }} />
-                        <button type="submit" className="btn-success" disabled={generating}>
-                            {generating ? 'AI Thinking...' : 'Generate & Add'}
-                        </button>
-                    </form>
-                </div>
-            )}
-
-            <div className="workouts-container">
-                <div className="workouts-catalog">
-                    <h2>Available Exercises</h2>
-                    {loading ? <p>Loading catalog...</p> : (
-                        <div className="exercise-grid">
-                            {exercises.map(exercise => (
-                                <div key={exercise.id} className="exercise-card" onClick={() => setSelectedExerciseId(exercise.id)}>
-                                    <h4>{exercise.name}</h4>
-                                    <p>{exercise.calories_burned_per_minute} kcal / min</p>
-                                    
-                                    {exercise.instructions && (
-                                        <div className="exercise-instructions">
-                                            {exercise.instructions}
-                                        </div>
-                                    )}
-
-                                    {exercise.video_link && (
-                                        <a href={exercise.video_link} target="_blank" rel="noopener noreferrer" className="btn-video" onClick={(e) => e.stopPropagation()}>
-                                            ▶ Watch Demonstration
-                                        </a>
-                                    )}
-                                </div>
-                            ))}
-                        </div>
-                    )}
+            <div className="workouts-page">
+                <div className="page-header flex-header">
+                    <div>
+                        <h1>Workout & Routine Builder</h1>
+                        <p>Construct high-intensity training sessions with AI-verified metrics.</p>
+                    </div>
+                    <button className="btn-primary" onClick={() => setShowSearchExercise(!showSearchExercise)}>
+                        {showSearchExercise ? 'Cancel' : '+ Generate Global Exercise (AI)'}
+                    </button>
                 </div>
 
-                <div className="workouts-sidebar">
-                    <div className="log-form-card">
-                        <h2>Log a Workout</h2>
-                        <form onSubmit={handleLogWorkout}>
-                            <div className="form-group">
-                                <label>Exercise</label>
-                                <select value={selectedExerciseId} onChange={e => setSelectedExerciseId(e.target.value)} required>
-                                    <option value="" disabled>Select an exercise...</option>
-                                    {exercises.map(ex => (
-                                        <option key={ex.id} value={ex.id}>{ex.name}</option>
-                                    ))}
-                                </select>
-                            </div>
-                            <div className="form-group">
-                                <label>Duration (minutes)</label>
-                                <input type="number" value={duration} onChange={e => setDuration(e.target.value)} required min="1" placeholder="e.g. 30" />
-                            </div>
-                            <button type="submit" className="btn-primary" disabled={!selectedExerciseId || !duration}>Log Workout</button>
+                {showSearchExercise && (
+                    <div className="workouts-catalog new-workout-form">
+                        <h2>AI Global Exercise Search</h2>
+                        <form onSubmit={handleGenerateExercise} className="search-form" style={{ display: 'flex', gap: '10px' }}>
+                            <input type="text" placeholder="e.g. Navy SEAL Burpees, Navy SEAL Situps..." required
+                                value={searchQuery} onChange={e => setSearchQuery(e.target.value)} 
+                                style={{ flex: 1, padding: '0.8rem', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.1)', background: '#121214', color: '#fff' }} />
+                            <button type="submit" className="btn-success" disabled={generating}>
+                                {generating ? 'AI Processing...' : 'Generate'}
+                            </button>
                         </form>
                     </div>
+                )}
 
-                    <div className="logged-workouts-card">
-                        <h2>Today's Workouts</h2>
-                        {todaysWorkouts.length === 0 ? <p className="empty-state">No workouts logged today yet.</p> : (
-                            <ul className="logged-list">
-                                {todaysWorkouts.map(workout => (
-                                    <li key={workout.id}>
-                                        <div className="workout-info">
-                                            <strong>{workout.exercise_name || `Workout #${workout.exercise}`}</strong>
-                                            <span>{workout.duration_in_minutes} min</span>
+                <div className="builder-layout">
+                    {/* Catalog */}
+                    <div className="catalog-section">
+                        <h2>Available Exercises</h2>
+                        {loading ? <p>Loading catalog...</p> : (
+                            <div className="exercise-grid">
+                                {exercises.map(exercise => (
+                                    <div key={exercise.id} className="exercise-card">
+                                        <div className="card-info">
+                                            <h4>{exercise.name}</h4>
+                                            <p>{exercise.calories_burned_per_minute} kcal / min</p>
                                         </div>
-                                    </li>
+                                        <button className="btn-mini-add" onClick={() => addToWorkout(exercise)}>+</button>
+                                    </div>
                                 ))}
-                            </ul>
+                            </div>
                         )}
+                    </div>
+
+                    {/* Builder */}
+                    <div className="builder-section">
+                        <div className="workout-builder-card">
+                            <h3>Current Training Set</h3>
+                            
+                            <div className="builder-controls">
+                                <input type="text" placeholder="Routine Name (e.g. Morning HIIT)" value={workoutName} onChange={e => setWorkoutName(e.target.value)} />
+                            </div>
+
+                            <div className="staged-items">
+                                {stagedExercises.length === 0 ? <p className="empty-msg">No exercises added. Construct your routine to see predicted burn.</p> : (
+                                    stagedExercises.map(item => (
+                                        <div key={item.instanceId} className="staged-exercise-row">
+                                            <div className="info">
+                                                <strong>{item.name}</strong>
+                                                <span>{item.selectedMins} min</span>
+                                            </div>
+                                            <div className="burn">-{item.calcBurn} kcal</div>
+                                            <button className="btn-remove" onClick={() => removeFromStaged(item.instanceId)}>✕</button>
+                                        </div>
+                                    ))
+                                )}
+                            </div>
+
+                            <div className="workout-summary">
+                                <h4>Total Estimated Burn: <span className="highlight-burn">{totalBurn.toFixed(0)} kcal</span></h4>
+                                <button className="btn-save-workout" disabled={stagedExercises.length === 0} onClick={handleSaveWorkout}>Save Routine & Log Today</button>
+                            </div>
+                        </div>
+
+                        {/* TODAY'S LOG MINI */}
+                        <div className="logged-workouts-mini">
+                            <h3>Logged Today</h3>
+                            {todaysWorkouts.length === 0 ? <p className="empty-state">No activity yet.</p> : (
+                                <ul className="mini-list">
+                                    {todaysWorkouts.map(workout => (
+                                        <li key={workout.id}>
+                                            <span>{workout.exercise_name}</span>
+                                            <strong>{workout.duration_in_minutes}m</strong>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
                     </div>
                 </div>
             </div>

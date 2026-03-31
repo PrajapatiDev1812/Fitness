@@ -1,0 +1,290 @@
+/* HowFitAIWorks.css — Premium Marketing Layout */
+
+.how-it-works-page {
+    background: var(--bg-main, #0a0a0c);
+    color: var(--text-main, #e0e0e0);
+    overflow-x: hidden;
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    padding: 100px 5% 150px;
+    background: radial-gradient(circle at 10% 20%, rgba(255, 107, 53, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 107, 53, 0.05) 0%, transparent 40%);
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: #fff;
+    letter-spacing: -2px;
+}
+
+.accent-text {
+    background: linear-gradient(135deg, #ff6b35 0%, #ff8c5f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    color: var(--text-muted, #a0a0a5);
+    max-width: 800px;
+    margin: 0 auto 3rem;
+    line-height: 1.6;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Feature Grid */
+.section-container {
+    padding: 80px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 4rem;
+    color: #fff;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.feature-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 3rem 2rem;
+    border-radius: 24px;
+    transition: all 0.4s ease;
+    text-align: center;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 107, 53, 0.3);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.feature-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+
+.feature-card p {
+    color: var(--text-muted, #a0a0a5);
+    line-height: 1.5;
+}
+
+/* AI Logic Flow */
+.logic-flow-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.flow-step {
+    flex: 1;
+    min-width: 200px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 2rem;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.flow-step.highlight-step {
+    border-color: #ff6b35;
+    background: rgba(255, 107, 53, 0.05);
+    box-shadow: 0 0 30px rgba(255, 107, 53, 0.1);
+}
+
+.step-circle {
+    width: 40px;
+    height: 40px;
+    background: #ff6b35;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    margin: -40px auto 1rem;
+}
+
+.flow-arrow {
+    font-size: 2rem;
+    color: var(--text-muted);
+}
+
+.ai-explanation-box {
+    background: rgba(0,0,0,0.4);
+    padding: 2rem;
+    border-radius: 12px;
+    border-left: 4px solid #ff6b35;
+    max-width: 900px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+/* Comparison Table */
+.comparison-wrapper {
+    overflow-x: auto;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.comparison-table th, 
+.comparison-table td {
+    padding: 1.5rem 2rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.comparison-table th {
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    font-size: 1.1rem;
+}
+
+.highlight-col {
+    background: rgba(255, 107, 53, 0.05);
+    color: #fff;
+    font-weight: 600;
+}
+
+/* Preview Cards */
+.preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.preview-card {
+    background: #121214;
+    padding: 2rem;
+    border-radius: 16px;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.preview-card:hover {
+    border-color: #ff6b35;
+    transform: scale(1.03);
+}
+
+.preview-tag {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #ff6b35;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+}
+
+.preview-card p {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: #e0e0e0;
+}
+
+.preview-arrow {
+    align-self: flex-end;
+    color: #ff6b35;
+    font-size: 1.5rem;
+}
+
+/* Buttons */
+.btn-primary-glow {
+    background: #ff6b35;
+    color: #fff;
+    padding: 1rem 2.5rem;
+    font-weight: 700;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-primary-glow:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(255, 107, 53, 0.5);
+}
+
+.btn-secondary-outline {
+    background: transparent;
+    color: #ff6b35;
+    padding: 1rem 2.5rem;
+    font-weight: 700;
+    border-radius: 50px;
+    border: 2px solid #ff6b35;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary-outline:hover {
+    background: rgba(255, 107, 53, 0.1);
+}
+
+.cta-footer {
+    padding: 100px 5%;
+    background: linear-gradient(to top, rgba(255, 107, 53, 0.1), transparent);
+    text-align: center;
+}
+
+.cta-footer h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    .logic-flow-container {
+        flex-direction: column;
+    }
+    .flow-arrow {
+        transform: rotate(90deg);
+    }
+}

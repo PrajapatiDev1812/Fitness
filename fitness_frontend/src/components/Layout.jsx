@@ -17,9 +17,10 @@ function Layout({ children }) {
                 <Link to="/dashboard" className="navbar-brand">🏋️ FitAI</Link>
                 <div className="navbar-links">
                     <Link to="/dashboard" className={`nav-link ${location.pathname === '/dashboard' ? 'active' : ''}`}>Dashboard</Link>
-                    <Link to="/foods" className={`nav-link ${location.pathname === '/foods' ? 'active' : ''}`}>Foods</Link>
+                    <Link to="/nutrition" className={`nav-link ${location.pathname === '/nutrition' ? 'active' : ''}`}>Nutrition</Link>
                     <Link to="/workouts" className={`nav-link ${location.pathname === '/workouts' ? 'active' : ''}`}>Workouts</Link>
                     <Link to="/assistant" className={`nav-link ${location.pathname === '/assistant' ? 'active' : ''}`}>🤖 AI Coach</Link>
+                    <Link to="/planner" className={`nav-link ${location.pathname === '/planner' ? 'active' : ''}`}>Planner</Link>
                     <Link to="/profile" className={`nav-link ${location.pathname === '/profile' ? 'active' : ''}`}>Profile</Link>
                 </div>
                 <button className="btn-logout" onClick={handleLogout}>Logout</button>

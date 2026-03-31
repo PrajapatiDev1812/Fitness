@@ -19,9 +19,10 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Load environment variables from .env file
-load_dotenv(os.path.join(BASE_DIR, '.env'))
+load_dotenv(os.path.join(BASE_DIR, '.env'), override=True)
 
 GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY')
+print(f"--- SETTINGS RELOADED: AI KEY LOADED ({'YES' if GEMINI_API_KEY else 'NO'}) ---")
 
 
 # Quick-start development settings - unsuitable for production

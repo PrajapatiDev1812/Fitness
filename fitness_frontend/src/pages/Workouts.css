@@ -1,116 +1,141 @@
-/* Workouts.css — Midnight Gym Workouts Page */
-.workouts-container {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 2.5rem;
+/* Workouts.css — Premium Workout Builder Layout */
+
+.workouts-page {
     padding: 0 5% 4rem;
 }
 
-.workouts-catalog,
-.workouts-sidebar {
-    background: var(--bg-card);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--border-glass);
-    padding: 2.5rem;
-    border-radius: var(--border-radius-lg);
-    box-shadow: var(--shadow-card);
+.builder-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 3rem;
+    margin-top: 2rem;
+    align-items: flex-start;
 }
 
-.new-workout-form {
-    margin-bottom: 2.5rem;
-    background: rgba(255, 107, 53, 0.03);
-    border: 1px dashed rgba(255, 107, 53, 0.2);
-    border-radius: var(--border-radius-md);
-    padding: 2rem;
-}
-
-.workouts-catalog h2,
-.workouts-sidebar h2 {
-    color: var(--text-heading);
-    border-bottom: 1px solid var(--border-glass);
-    padding-bottom: 1.2rem;
-    margin-bottom: 2rem;
-    font-size: 1.6rem;
-}
-
+/* Catalog section */
 .exercise-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 1.8rem;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    max-height: 750px;
+    overflow-y: auto;
+    padding-right: 15px;
 }
 
 .exercise-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-glass);
-    padding: 1.8rem;
-    border-radius: var(--border-radius-md);
-    cursor: pointer;
-    transition: all 0.3s ease;
+    background: #121214;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 1.2rem;
+    border-radius: 12px;
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.3s;
 }
 
-.exercise-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(255, 107, 53, 0.3);
-    box-shadow: var(--shadow-glow-orange);
+.exercise-card:hover { border-color: #ff6b35; background: rgba(255, 107, 53, 0.05); }
+
+.card-info h4 { margin-bottom: 0.3rem; font-size: 0.95rem; }
+.card-info p { font-size: 0.8rem; color: var(--accent-orange, #ff6b35); font-weight: 700; }
+
+.btn-mini-add {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ff6b35;
+    color: #fff;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: 900;
+    line-height: 1;
 }
 
-.exercise-card h4 {
-    color: var(--text-heading);
-    font-size: 1.15rem;
-    margin-bottom: 0.8rem;
+/* Builder section */
+.workout-builder-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
 }
 
-.exercise-card p {
-    color: var(--accent-orange);
-    font-weight: 600;
-}
-
-.exercise-muscle .badge {
-    background: rgba(255, 107, 53, 0.1);
-    color: var(--accent-orange);
-    padding: 0.6rem 1rem;
-    border-radius: var(--border-radius-sm);
-    font-weight: 600;
-    border: 1px solid rgba(255, 107, 53, 0.2);
-}
-
-.workout-info strong {
-    display: block;
-    color: var(--text-heading);
+.builder-controls input {
+    width: 100%;
+    background: #0a0a0c;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 2rem;
     font-size: 1.1rem;
 }
 
-.exercise-instructions {
-    margin: 15px 0;
-    padding: 12px;
+.staged-items {
+    min-height: 180px;
     background: rgba(0,0,0,0.3);
-    border-radius: 6px;
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    line-height: 1.5;
-    border-left: 3px solid rgba(255, 107, 53, 0.4);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 3rem;
 }
 
-.btn-video {
-    display: inline-block;
-    margin-top: 10px;
-    padding: 8px 12px;
-    background: rgba(255, 30, 30, 0.1);
-    color: #ff4d4d;
-    border: 1px solid rgba(255, 30, 30, 0.3);
-    border-radius: 4px;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 0.85rem;
-    transition: all 0.3s ease;
+.empty-msg { text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-top: 60px; }
+
+.staged-exercise-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.staged-exercise-row .info { flex: 1; }
+.staged-exercise-row .info strong { display: block; color: #fff; }
+.staged-exercise-row .info span { color: var(--text-muted); font-size: 0.85rem; }
+
+.staged-exercise-row .burn { font-weight: 900; color: #ff6b35; margin: 0 20px; }
+
+.btn-remove { background: transparent; color: #ff5252; border: none; cursor: pointer; font-size: 1.2rem; }
+
+.workout-summary {
     text-align: center;
+    background: rgba(255, 107, 53, 0.05);
+    padding: 2.5rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 107, 53, 0.2);
 }
 
-.btn-video:hover {
-    background: rgba(255, 30, 30, 0.3);
-    border-color: #ff4d4d;
+.workout-summary h4 { margin-bottom: 1.5rem; font-size: 1.3rem; }
+.highlight-burn { color: #ff6b35; font-size: 2rem; display: block; margin-top: 5px; }
+
+.btn-save-workout {
+    width: 100%;
+    padding: 1.2rem;
+    border: none;
+    border-radius: 12px;
+    background: #ff6b35;
     color: #fff;
+    font-weight: 800;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
 }
+
+.btn-save-workout:disabled { background: rgba(255,255,255,0.1); cursor: not-allowed; box-shadow: none; }
+
+/* Log mini */
+.logged-workouts-mini { margin-top: 3rem; padding: 2rem; background: #121214; border-radius: 16px; }
+.logged-workouts-mini h3 { font-size: 1.2rem; margin-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.8rem; }
+
+.mini-list { list-style: none; }
+.mini-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 0.95rem;
+    border-bottom: 1px dashed rgba(255,255,255,0.1);
+}
+.mini-list li span { color: var(--text-muted); }
+.mini-list li strong { color: #ff6b35; }

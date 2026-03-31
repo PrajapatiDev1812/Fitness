@@ -38,5 +38,7 @@ def generate_chat_response(system_instruction, chat_history, new_message):
         return response.text
     except Exception as e:
         # Handle safety limits, quota limits, or network errors
-        print(f"Gemini API Error: {e}")
-        return "I'm sorry, I cannot process your request at this moment. Please try again later or consult a qualified professional."
+        import traceback
+        print("--- GEMINI API ERROR ---")
+        traceback.print_exc()
+        return f"I'm sorry, I'm having trouble connecting to my brain right now. (Error: {str(e)[:100]})"

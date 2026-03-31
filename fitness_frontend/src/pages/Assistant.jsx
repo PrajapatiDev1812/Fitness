@@ -10,18 +10,31 @@ function Assistant() {
     const [input, setInput] = useState('');
     const [loading, setLoading] = useState(false);
     const [sessionId, setSessionId] = useState(null);
+    const inputRef = useRef(null);
     const messagesEndRef = useRef(null);
 
     const scrollToBottom = () => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     };
 
+    // Auto-focus input on mount
+    useEffect(() => {
+        inputRef.current?.focus();
+    }, []);
+
     useEffect(() => {
         scrollToBottom();
     }, [messages]);
 
+    const handleKeyDown = (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            handleSend(e);
+        }
+    };
+
     const handleSend = async (e) => {
-        e.preventDefault();
+        if (e) e.preventDefault();
         if (!input.trim()) return;
 
         const userMsg = input.trim();
@@ -53,6 +66,8 @@ function Assistant() {
             }]);
         } finally {
             setLoading(false);
+            // Re-focus after sending
+            inputRef.current?.focus();
         }
     };
 
@@ -68,7 +83,7 @@ function Assistant() {
                     <div className="messages-list">
                         {messages.map((msg, idx) => (
                             <div key={idx} className={`message-bubble ${msg.role}`}>
-                                <div className="bubble-content">
+                                <div className="bubble-content" style={{ whiteSpace: 'pre-wrap' }}>
                                     {msg.content}
                                 </div>
                             </div>
@@ -86,16 +101,17 @@ function Assistant() {
                     </div>
 
                     <form className="chat-input-form" onSubmit={handleSend}>
-                        <input 
-                            type="text" 
+                        <textarea 
+                            ref={inputRef}
                             className="chat-input" 
-                            placeholder="e.g. Can you suggest a high protein breakfast?"
+                            placeholder={loading ? "FitAI is thinking..." : "e.g. Can you suggest a high protein breakfast? (Shift+Enter for new line)"}
                             value={input}
                             onChange={(e) => setInput(e.target.value)}
-                            disabled={loading}
+                            onKeyDown={handleKeyDown}
+                            rows="1"
                         />
                         <button type="submit" className="chat-send-btn" disabled={loading || !input.trim()}>
-                            Send
+                            {loading ? "..." : "Send"}
                         </button>
                     </form>
                 </div>
