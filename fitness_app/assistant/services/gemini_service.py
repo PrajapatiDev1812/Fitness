@@ -1,6 +1,10 @@
 import os
 import google.generativeai as genai
 from django.conf import settings
+import traceback
+
+# Reverted to your implemented version
+GEMINI_MODEL_NAME = "gemini-2.5-flash"
 
 def initialize_gemini():
     """Configure Gemini with the API key from settings."""
@@ -11,34 +15,45 @@ def initialize_gemini():
 
 def generate_chat_response(system_instruction, chat_history, new_message):
     """
-    Initializes a Gemini Model with a strict System Instruction.
-    Passes previous chat history (if any) and sends the new message.
+    Sends a message to Gemini and returns the response text.
+    Handles conversation history and system instructions.
     """
     initialize_gemini()
-    
-    # gemini-2.5-flash is fast, reliable, and supports system instructions
-    model = genai.GenerativeModel(
-        model_name="gemini-2.5-flash",
-        system_instruction=system_instruction,
-    )
-
-    # Reconstruct history into Gemini's expected format
-    formatted_history = []
-    for msg in chat_history:
-        # Map our roles to Gemini roles ('user' -> 'user', 'model' -> 'model')
-        role = msg.role if msg.role in ['user', 'model'] else 'user'
-        formatted_history.append({"role": role, "parts": [msg.content]})
-
-    # Start chat with history context
-    chat = model.start_chat(history=formatted_history)
-
-    # Send the user's latest query
     try:
+        model = genai.GenerativeModel(
+            model_name=GEMINI_MODEL_NAME,
+            system_instruction=system_instruction,
+        )
+
+        # Convert Django QuerySet history to Gemini-compatible format
+        history = []
+        for msg in chat_history:
+            history.append({
+                "role": "user" if msg.role == 'user' else "model",
+                "parts": [msg.content]
+            })
+
+        # Start a chat session with history
+        chat = model.start_chat(history=history)
+        
         response = chat.send_message(new_message)
         return response.text
+
     except Exception as e:
-        # Handle safety limits, quota limits, or network errors
-        import traceback
         print("--- GEMINI API ERROR ---")
         traceback.print_exc()
         return f"I'm sorry, I'm having trouble connecting to my brain right now. (Error: {str(e)[:100]})"
+
+def generate_title(user_message):
+    """
+    Asks Gemini to generate a short 2-3 word title based on the first user message.
+    """
+    initialize_gemini()
+    try:
+        model = genai.GenerativeModel(model_name=GEMINI_MODEL_NAME)
+        prompt = f"Summarize this fitness request in exactly 2-3 words for a chat title (no quotes, no punctuation): {user_message}"
+        response = model.generate_content(prompt)
+        return response.text.strip()
+    except Exception as e:
+        print(f"Error generating title: {e}")
+        return user_message[:30] + "..."

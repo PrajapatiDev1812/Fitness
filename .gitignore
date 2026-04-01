@@ -1,16 +1,27 @@
-.env
+# Byte-compiled / optimized / DLL files
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv
 env/
 venv/
-venv_new/
-fitness/
-.DS_Store
+ENV/
+env.bak/
+venv.bak/
+
+# Frontend
 node_modules/
 dist/
-coverage/
-.idea/
+dist-ssr/
+*.local
+
+# IDEs
 .vscode/
+.idea/
+
+# Database
+db.sqlite3
+*.log

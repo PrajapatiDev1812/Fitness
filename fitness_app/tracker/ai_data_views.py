@@ -6,6 +6,7 @@ from rest_framework import status
 import google.generativeai as genai
 from django.conf import settings
 from .models import FoodItem, Exercise
+from assistant.services.rate_limiter import check_ai_limits
 
 def get_gemini_model():
     """Helper to initialize properly."""
@@ -28,6 +29,13 @@ class GlobalFoodSearchAPIView(APIView):
             return Response({"error": "Query is required"}, status=status.HTTP_400_BAD_REQUEST)
 
         # 1. Ask Gemini to act as a pure JSON macro database
+        # Rate Limit Check
+        try:
+            limit_data = check_ai_limits(request.user)
+        except Exception as e:
+            # Re-raise standard DRF throttling/permission exceptions so they return 429/403/503 properly
+            raise e
+
         prompt = f"""
         You are a nutritional database. Given the user's food query: "{query}", 
         provide the most accurate estimation of its macronutrients per 100 grams.
@@ -72,7 +80,9 @@ class GlobalFoodSearchAPIView(APIView):
                 "protein": food_item.protein,
                 "carbs": food_item.carbs,
                 "fats": food_item.fats,
-                "is_new": created
+                "is_new": created,
+                "ai_requests_remaining": limit_data["remaining_requests"],
+                "ai_requests_max": limit_data["max_requests"]
             }, status=status.HTTP_200_OK)
 
         except Exception as e:
@@ -87,6 +97,12 @@ class GlobalExerciseSearchAPIView(APIView):
         query = request.data.get('query', '').strip()
         if not query:
             return Response({"error": "Query is required"}, status=status.HTTP_400_BAD_REQUEST)
+
+        # Rate Limit Check
+        try:
+            limit_data = check_ai_limits(request.user)
+        except Exception as e:
+            raise e
 
         prompt = f"""
         You are a fitness sciences database. Given the user's exercise query: "{query}", 
@@ -137,7 +153,9 @@ class GlobalExerciseSearchAPIView(APIView):
                 "calories_burned_per_minute": exercise_item.calories_burned_per_minute,
                 "instructions": exercise_item.instructions,
                 "video_link": exercise_item.video_link,
-                "is_new": created
+                "is_new": created,
+                "ai_requests_remaining": limit_data["remaining_requests"],
+                "ai_requests_max": limit_data["max_requests"]
             }, status=status.HTTP_200_OK)
 
         except Exception as e:

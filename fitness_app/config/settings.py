@@ -24,6 +24,12 @@ load_dotenv(os.path.join(BASE_DIR, '.env'), override=True)
 GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY')
 print(f"--- SETTINGS RELOADED: AI KEY LOADED ({'YES' if GEMINI_API_KEY else 'NO'}) ---")
 
+# ─── AI Rate Limiting Configuration ──────────────────────────────
+AI_MAX_REQUESTS_PER_USER_DAY = 20
+AI_MIN_SECONDS_BETWEEN_REQUESTS = 5
+AI_GLOBAL_DAILY_LIMIT = 1500
+AI_GLOBAL_WARNING_THRESHOLD = 0.90 # Block if consumed >= 90%
+
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
